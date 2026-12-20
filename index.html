@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Celestyal V | Paneles & Bypass VIP</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'], display: ['Rajdhani', 'sans-serif'] },
+                    colors: {
+                        cyber: { 950: '#040711', 900: '#0a0f1f', 850: '#10182e', 800: '#182442' },
+                        neon: { cyan: '#00f3ff', blue: '#3b82f6', purple: '#a855f7' },
+                        yape: { purple: '#742284', dark: '#581666', cyan: '#00d2b8' }
+                    },
+                    boxShadow: { 'neon': '0 0 24px rgba(0, 243, 255, 0.25)', 'neon-purple': '0 0 24px rgba(168, 85, 247, 0.25)' }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #040711; color: #e2e8f0; overflow-x: hidden; scroll-behavior: smooth; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #040711; }
+        ::-webkit-scrollbar-thumb { background: #182442; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #00f3ff; }
+        .glass { background: rgba(10, 15, 31, 0.78); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+        .card-glass { background: linear-gradient(145deg, rgba(16, 24, 46, 0.62), rgba(6, 10, 22, 0.55)); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+        .bg-grid { background-image: linear-gradient(rgba(0, 243, 255, 0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 243, 255, 0.035) 1px, transparent 1px); background-size: 40px 40px; }
+        .hero-glow { background: radial-gradient(circle at 50% 25%, rgba(0, 243, 255, 0.16), transparent 55%), radial-gradient(circle at 80% 60%, rgba(168, 85, 247, 0.14), transparent 50%); }
+        @keyframes live-pulse { 0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.75); } 70% { box-shadow: 0 0 0 8px rgba(52, 211, 153, 0); } 100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); } }
+        .live-dot { animation: live-pulse 1.8s infinite; }
+        @keyframes lightning-pulse { 0%, 100% { opacity: 0.35; } 50% { opacity: 0.95; } }
+        @keyframes wing-float { 0%, 100% { transform: translateY(0px) scale(1); } 50% { transform: translateY(-10px) scale(1.015); } }
+        @keyframes wing-flap-left { 0%, 100% { transform: rotate(0deg) scaleX(1) translateY(0px); } 50% { transform: rotate(-14deg) scaleX(0.88) translateY(16px); } }
+        @keyframes wing-flap-right { 0%, 100% { transform: rotate(0deg) scaleX(1) translateY(0px); } 50% { transform: rotate(-14deg) scaleX(0.88) translateY(16px); } }
+        .animate-lightning { animation: lightning-pulse 3.8s infinite ease-in-out; }
+        .animate-wings { animation: wing-float 4.2s infinite ease-in-out; }
+        .animate-wing-left { transform-origin: 540px 315px; animation: wing-flap-left 2.6s infinite ease-in-out; }
+        .animate-wing-right { transform-origin: 540px 315px; animation: wing-flap-right 2.6s infinite ease-in-out; }
+        @keyframes spark-fall {
+            0% { transform: translateY(-40px) scale(0.8); opacity: 0; }
+            15% { opacity: 1; }
+            85% { opacity: 0.9; }
+            100% { transform: translateY(105vh) scale(0.3); opacity: 0; }
+        }
+        .falling-spark { position: absolute; top: 0; pointer-events: none; animation-name: spark-fall; animation-timing-function: linear; animation-iteration-count: infinite; }
+        @keyframes letter-bounce {
+            0%, 70%, 100% { transform: translateY(0) scale(1); text-shadow: 0 0 12px rgba(0, 243, 255, 0.25); }
+            22% { transform: translateY(-5px) scale(1.06); text-shadow: 0 0 20px rgba(0, 243, 255, 0.85); }
+            45% { transform: translateY(1px) scale(0.98); }
+        }
+        .celestyal-bounce-letter {
+            display: inline-block;
+            background: linear-gradient(180deg, #ffffff 0%, #00f3ff 55%, #3b82f6 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: letter-bounce 2.2s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+            will-change: transform;
+        }
+    </style>
+</head>
+<body class="bg-cyber-950 bg-grid min-h-screen flex flex-col font-sans antialiased selection:bg-neon-cyan selection:text-cyber-950 relative">
+
+    <!-- Fondo Épico Celestyal V (V grande con alas y rayos) -->
+    <div class="fixed inset-0 pointer-events-none z-0 flex items-center justify-center overflow-hidden">
+        <div id="sparks-container" class="absolute inset-0 overflow-hidden pointer-events-none"></div>
+        <div class="relative w-full max-w-6xl h-[620px] flex items-center justify-center opacity-35 sm:opacity-45 animate-wings">
+            <svg viewBox="0 0 1200 650" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <filter id="wingGlow" x="-30%" y="-30%" width="160%" height="160%">
+                        <feGaussianBlur stdDeviation="8" result="blur"/>
+                        <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                    </filter>
+                    <linearGradient id="wingWhite" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+                        <stop offset="65%" stop-color="#e0f2fe" stop-opacity="0.75"/>
+                        <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.35"/>
+                    </linearGradient>
+                    <linearGradient id="vGradBg" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#ffffff"/>
+                        <stop offset="45%" stop-color="#38bdf8"/>
+                        <stop offset="100%" stop-color="#2563eb"/>
+                    </linearGradient>
+                </defs>
+                <g filter="url(#wingGlow)" fill="url(#wingWhite)" class="animate-wing-left">
+                    <path d="M540 315 C420 200, 250 110, 80 85 C140 160, 220 205, 310 235 C200 220, 120 190, 65 180 C130 245, 225 275, 325 290 C225 295, 150 285, 105 280 C180 330, 275 340, 375 335 C290 360, 220 365, 175 365 C255 405, 355 395, 445 368 C395 405, 340 420, 300 428 C390 445, 480 410, 540 355 Z"/>
+                </g>
+                <g transform="translate(1200, 0) scale(-1, 1)">
+                    <g filter="url(#wingGlow)" fill="url(#wingWhite)" class="animate-wing-right">
+                        <path d="M540 315 C420 200, 250 110, 80 85 C140 160, 220 205, 310 235 C200 220, 120 190, 65 180 C130 245, 225 275, 325 290 C225 295, 150 285, 105 280 C180 330, 275 340, 375 335 C290 360, 220 365, 175 365 C255 405, 355 395, 445 368 C395 405, 340 420, 300 428 C390 445, 480 410, 540 355 Z"/>
+                    </g>
+                </g>
+                <g stroke="#00f3ff" stroke-width="3.5" fill="none" stroke-linecap="round" class="animate-lightning">
+                    <path d="M350 240 L270 200 L290 165 L195 120"/>
+                    <path d="M850 240 L930 200 L910 165 L1005 120"/>
+                </g>
+                <g filter="url(#wingGlow)">
+                    <path d="M450 135 L515 135 L600 390 L685 135 L750 135 L625 505 L575 505 Z" fill="url(#vGradBg)" stroke="#ffffff" stroke-width="3"/>
+                </g>
+            </svg>
+        </div>
+    </div>
+
+    <!-- Barra Superior de Cupón -->
+    <div class="bg-gradient-to-r from-cyan-950 via-indigo-950 to-purple-950 border-b border-cyan-500/25 py-2 px-4 text-center text-xs sm:text-sm font-medium flex flex-wrap items-center justify-center gap-2 z-50">
+        <span class="text-slate-200"><i class="fa-solid fa-fire text-amber-400 mr-1"></i> <strong class="text-white">20% OFF</strong> en toda la tienda con el cupón</span>
+        <span class="px-2 py-0.5 rounded bg-cyber-950/90 border border-neon-cyan/40 font-mono text-neon-cyan font-bold text-[11px]">CELESTYAL20</span>
+        <button onclick="applyPromoCoupon('CELESTYAL20')" class="px-3 py-1 rounded-full bg-neon-cyan hover:bg-cyan-300 text-cyber-950 font-extrabold text-[11px] uppercase transition-all">Usar Cupón</button>
+    </div>
+
+    <!-- Header -->
+    <header class="sticky top-0 z-40 glass border-b border-cyan-500/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+            <a href="#inicio" class="flex items-center gap-3 shrink-0">
+                <div class="w-10 h-10 rounded-xl bg-cyber-900 border border-cyan-400/40 flex items-center justify-center shadow-neon">
+                    <svg viewBox="0 0 48 48" class="w-7 h-7" xmlns="http://www.w3.org/2000/svg">
+                        <defs><linearGradient id="vLogoGrad" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#fff"/><stop offset="55%" stop-color="#00f3ff"/><stop offset="100%" stop-color="#a855f7"/></linearGradient></defs>
+                        <path d="M12 10 L18.5 10 L24 30 L29.5 10 L36 10 L26.5 39 L21.5 39 Z" fill="url(#vLogoGrad)"/>
+                    </svg>
+                </div>
+                <span id="brand-name-header" class="font-display font-bold text-xl sm:text-2xl tracking-wider inline-flex items-center">
+                    <span class="celestyal-bounce-letter" style="animation-delay:0s">C</span><span class="celestyal-bounce-letter" style="animation-delay:0.08s">e</span><span class="celestyal-bounce-letter" style="animation-delay:0.16s">l</span><span class="celestyal-bounce-letter" style="animation-delay:0.24s">e</span><span class="celestyal-bounce-letter" style="animation-delay:0.32s">s</span><span class="celestyal-bounce-letter" style="animation-delay:0.40s">t</span><span class="celestyal-bounce-letter" style="animation-delay:0.48s">y</span><span class="celestyal-bounce-letter" style="animation-delay:0.56s">a</span><span class="celestyal-bounce-letter" style="animation-delay:0.64s">l</span><span class="inline-block w-1.5"></span><span class="celestyal-bounce-letter" style="animation-delay:0.76s">V</span>
+                </span>
+            </a>
+
+            <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-300">
+                <a href="#inicio" class="hover:text-neon-cyan transition-colors">Inicio</a>
+                <a href="#productos" class="hover:text-neon-cyan transition-colors">Productos</a>
+                <a href="#resenas" class="hover:text-neon-cyan transition-colors">Reseñas</a>
+                <a href="#caracteristicas" class="hover:text-neon-cyan transition-colors">Características</a>
+                <a href="#tracking" class="hover:text-neon-cyan transition-colors">Mi Pedido</a>
+            </nav>
+
+            <div class="flex items-center gap-2 sm:gap-2.5">
+                <a href="https://discord.gg/QqyNddd6z" target="_blank" rel="noopener noreferrer" onclick="registerDiscordVerification()" class="hidden sm:inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-indigo-600/20 hover:bg-indigo-600/35 border border-indigo-400/40 text-indigo-200 text-xs font-bold transition-all">
+                    <i class="fa-brands fa-discord"></i><span>Discord</span>
+                </a>
+                <div class="flex items-center bg-cyber-950 border border-cyan-500/20 rounded-xl p-1">
+                    <button id="btn-curr-pen" onclick="setCurrency('PEN')" class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-neon-cyan text-cyber-950">S/</button>
+                    <button id="btn-curr-usd" onclick="setCurrency('USD')" class="px-2.5 py-1 rounded-lg text-xs font-bold text-slate-400 hover:text-white">$</button>
+                </div>
+                <button onclick="toggleCart(true)" class="relative px-3.5 h-9 rounded-xl bg-gradient-to-r from-neon-cyan to-blue-500 hover:from-cyan-300 hover:to-blue-400 text-cyber-950 font-extrabold text-xs flex items-center gap-2 shadow-neon">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span id="cart-badge" class="absolute -top-2 -right-2 min-w-[20px] h-5 px-1 rounded-full bg-neon-purple text-white text-[10px] font-extrabold flex items-center justify-center border-2 border-cyber-950">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Notificaciones Toast y Feed de Compras -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-[70] flex flex-col gap-2 pointer-events-none"></div>
+    <div id="purchase-feed-container" class="fixed bottom-5 left-5 z-[70] flex flex-col gap-2 w-72 pointer-events-none"></div>
+
+    <!-- Hero -->
+    <section id="inicio" class="hero-glow relative pt-14 sm:pt-20 pb-12 px-4 sm:px-6 lg:px-8 border-b border-cyan-500/15">
+        <div class="max-w-5xl mx-auto text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyber-900/90 border border-emerald-400/35 text-[11px] font-bold uppercase tracking-widest text-emerald-300 mb-6">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 live-dot"></span>
+                <span>Servidores Online • Actualizaciones Constantes</span>
+            </div>
+            <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-wide text-white leading-tight mb-5">
+                Domina el lobby,<br><span class="bg-gradient-to-r from-neon-cyan via-blue-400 to-neon-purple bg-clip-text text-transparent">no el escenario.</span>
+            </h1>
+            <p class="max-w-2xl mx-auto text-sm sm:text-base text-slate-300 mb-8 leading-relaxed">
+                Herramientas VIP de <strong class="text-white">Celestyal V</strong> para PC, Android y iPhone, probadas antes de entregarse. Soporte y entrega rápida por Discord.
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-3 mb-8">
+                <a href="#productos" class="px-7 py-3.5 rounded-xl bg-gradient-to-r from-neon-cyan to-blue-500 hover:from-cyan-300 hover:to-blue-400 text-cyber-950 font-extrabold text-sm shadow-neon flex items-center gap-2 transition-all">
+                    <i class="fa-solid fa-bolt"></i><span>Compra Ahora</span>
+                </a>
+                <a href="https://discord.gg/QqyNddd6z" target="_blank" rel="noopener noreferrer" onclick="registerDiscordVerification()" class="px-7 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm shadow-lg shadow-indigo-600/30 flex items-center gap-2 transition-all">
+                    <i class="fa-brands fa-discord text-lg"></i><span>Únete en Discord</span>
+                </a>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-slate-400">
+                <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-neon-cyan"></span>Indetectable</span>
+                <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Entrega rápida</span>
+                <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-neon-purple"></span>Soporte 24/7</span>
+                <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>Pagos seguros</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cinta de Métodos de Pago -->
+    <div class="bg-cyber-900/60 border-b border-cyan-500/15 py-4 px-4 overflow-x-auto">
+        <div class="max-w-6xl mx-auto flex items-center justify-center gap-5 sm:gap-8 text-xs font-bold text-slate-300 whitespace-nowrap">
+            <span class="flex items-center gap-1.5 text-yape-cyan"><i class="fa-solid fa-mobile-screen-button"></i> Yape</span>
+            <span class="flex items-center gap-1.5 text-indigo-300"><i class="fa-brands fa-discord"></i> Discord</span>
+            <span class="flex items-center gap-1.5 text-blue-300"><i class="fa-brands fa-paypal"></i> PayPal</span>
+            <span class="flex items-center gap-1.5 text-sky-400"><i class="fa-solid fa-handshake"></i> Mercado Pago</span>
+            <span class="flex items-center gap-1.5 text-amber-300"><i class="fa-solid fa-coins"></i> Binance</span>
+            <span class="flex items-center gap-1.5 text-emerald-400"><i class="fa-solid fa-dollar-sign"></i> USDT</span>
+            <span class="flex items-center gap-1.5 text-red-400"><i class="fa-solid fa-store"></i> OXXO</span>
+            <span class="flex items-center gap-1.5 text-purple-300"><i class="fa-solid fa-bolt"></i> Zelle</span>
+            <span class="flex items-center gap-1.5 text-fuchsia-400"><i class="fa-solid fa-wallet"></i> Nequi</span>
+        </div>
+    </div>
+
+    <!-- Banner de Oferta con Cuenta Regresiva -->
+    <section class="max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-10 pb-2">
+        <div class="card-glass border border-cyan-500/30 rounded-2xl p-5 sm:p-6 flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+                <span class="px-3.5 py-2 rounded-xl bg-neon-cyan/15 border border-neon-cyan/40 font-display text-2xl sm:text-3xl font-bold text-neon-cyan">-20%</span>
+                <div>
+                    <h3 class="font-bold text-white text-sm sm:text-base">20% OFF en toda la tienda</h3>
+                    <p class="text-xs text-slate-400">Usa el cupón <button onclick="applyPromoCoupon('CELESTYAL20')" class="text-neon-cyan font-mono font-bold hover:underline">CELESTYAL20</button> al finalizar tu pedido.</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 text-center font-mono">
+                <div class="bg-cyber-950 border border-cyan-500/20 rounded-xl px-3 py-2 min-w-[54px]"><span id="cd-h" class="block text-lg font-bold text-white">05</span><span class="text-[9px] text-slate-400 uppercase">Hrs</span></div>
+                <span class="text-neon-cyan font-bold">:</span>
+                <div class="bg-cyber-950 border border-cyan-500/20 rounded-xl px-3 py-2 min-w-[54px]"><span id="cd-m" class="block text-lg font-bold text-white">12</span><span class="text-[9px] text-slate-400 uppercase">Min</span></div>
+                <span class="text-neon-cyan font-bold">:</span>
+                <div class="bg-cyber-950 border border-cyan-500/20 rounded-xl px-3 py-2 min-w-[54px]"><span id="cd-s" class="block text-lg font-bold text-white">40</span><span class="text-[9px] text-slate-400 uppercase">Seg</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catálogo de Productos con Buscador y Filtros -->
+    <section id="productos" class="max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-12">
+        <div class="text-center mb-8">
+            <span class="inline-block px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-[11px] font-bold uppercase tracking-widest text-neon-cyan mb-2">Nuestros Productos</span>
+            <h2 class="font-display text-3xl sm:text-5xl font-bold text-white">Elige tu <span class="text-neon-cyan">herramienta</span></h2>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">Entrega rápida • Protección anti-ban • Actualizaciones constantes</p>
+        </div>
+
+        <div class="flex flex-col md:flex-row items-center justify-between gap-4 mb-8">
+            <div class="relative w-full md:max-w-md">
+                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                <input id="product-search" type="text" oninput="renderProducts()" placeholder="Buscar productos (Panel, Bypass, Holograma...)" class="w-full pl-9 pr-4 py-2.5 rounded-xl bg-cyber-900 border border-cyan-500/25 focus:border-neon-cyan focus:outline-none text-sm text-white placeholder-slate-500">
+            </div>
+            <div id="filter-pills" class="flex flex-wrap items-center justify-center gap-2"></div>
+        </div>
+
+        <div id="products-grid" class="space-y-10"></div>
+    </section>
+
+    <!-- Características -->
+    <section id="caracteristicas" class="max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-12 border-t border-cyan-500/15">
+        <div class="text-center mb-10">
+            <span class="text-[11px] font-bold uppercase tracking-widest text-neon-purple">Por qué elegirnos</span>
+            <h2 class="font-display text-3xl sm:text-5xl font-bold text-white mt-1">Todo lo que <span class="text-neon-cyan">necesitas</span></h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div class="card-glass border border-cyan-500/20 rounded-2xl p-6">
+                <div class="w-11 h-11 rounded-xl bg-indigo-500/15 border border-indigo-400/30 text-indigo-300 flex items-center justify-center text-lg mb-4"><i class="fa-brands fa-discord"></i></div>
+                <h3 class="font-display text-xl font-bold text-white uppercase">Soporte por personas reales</h3>
+                <p class="text-xs sm:text-sm text-slate-400 mt-2 leading-relaxed">Abre un ticket en Discord y te ayudamos paso a paso hasta que tu producto quede funcionando.</p>
+            </div>
+            <div class="card-glass border border-cyan-500/20 rounded-2xl p-6">
+                <div class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 flex items-center justify-center text-lg mb-4"><i class="fa-solid fa-wallet"></i></div>
+                <h3 class="font-display text-xl font-bold text-white uppercase">Paga como prefieras</h3>
+                <p class="text-xs sm:text-sm text-slate-400 mt-2 leading-relaxed">Aceptamos Yape Perú, Binance Pay y PayPal. Cambia entre S/ y $ en la barra superior.</p>
+            </div>
+            <div class="card-glass border border-cyan-500/20 rounded-2xl p-6">
+                <div class="w-11 h-11 rounded-xl bg-cyan-500/15 border border-cyan-400/30 text-neon-cyan flex items-center justify-center text-lg mb-4"><i class="fa-solid fa-bolt"></i></div>
+                <h3 class="font-display text-xl font-bold text-white uppercase">Entrega rápida y segura</h3>
+                <p class="text-xs sm:text-sm text-slate-400 mt-2 leading-relaxed">Al confirmar tu comprobante en Discord recibes tus archivos y guía de activación.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reseñas -->
+    <section id="resenas" class="max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-12 border-t border-cyan-500/15">
+        <div class="text-center mb-10">
+            <h2 class="font-display text-3xl sm:text-5xl font-bold text-white">La confianza de miles de <span class="text-neon-cyan">jugadores.</span></h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto mt-8">
+                <div class="card-glass border border-cyan-500/20 rounded-xl p-4"><span id="active-clients-count" class="font-display text-2xl sm:text-3xl font-bold text-neon-cyan block">500</span><span class="text-[11px] text-slate-400 uppercase font-semibold">Clientes Activos</span></div>
+                <div class="card-glass border border-cyan-500/20 rounded-xl p-4"><span id="total-products-stat" class="font-display text-2xl sm:text-3xl font-bold text-white block">11</span><span class="text-[11px] text-slate-400 uppercase font-semibold">Productos</span></div>
+                <div class="card-glass border border-cyan-500/20 rounded-xl p-4"><span class="font-display text-2xl sm:text-3xl font-bold text-amber-400 block">10/10</span><span class="text-[11px] text-slate-400 uppercase font-semibold">Valoración</span></div>
+                <div class="card-glass border border-cyan-500/20 rounded-xl p-4"><span class="font-display text-2xl sm:text-3xl font-bold text-emerald-400 block">24/7</span><span class="text-[11px] text-slate-400 uppercase font-semibold">Soporte</span></div>
+            </div>
+        </div>
+        <div class="text-center mb-6">
+            <span class="inline-block px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-[11px] font-bold uppercase tracking-widest text-neon-cyan">Administradores</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="card-glass border border-cyan-500/20 rounded-2xl p-5 text-center"><span class="font-bold text-sm text-white">𝕬𝖗𝖓𝖎𝖈𝖆𝖝𝟟</span></div>
+            <div class="card-glass border border-cyan-500/20 rounded-2xl p-5 text-center"><span class="font-bold text-sm text-white">𝖊𝖑 𝖋𝖗𝖎𝖙𝖔</span></div>
+            <div class="card-glass border border-cyan-500/20 rounded-2xl p-5 text-center"><span class="font-bold text-sm text-white">𝖓𝖎𝖛𝖊𝖆𝖝𝟟</span></div>
+        </div>
+    </section>
+
+    <!-- Seguimiento de Pedido -->
+    <section id="tracking" class="max-w-4xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-12 border-t border-cyan-500/15">
+        <div class="card-glass border border-cyan-500/30 rounded-2xl p-6 sm:p-8 text-center">
+            <span class="text-[11px] font-bold uppercase tracking-widest text-neon-cyan">Sistema de verificación</span>
+            <h2 class="font-display text-2xl sm:text-4xl font-bold text-white uppercase mt-1">Seguimiento de tu <span class="text-neon-cyan">pedido</span></h2>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1 mb-5">Ingresa tu código de orden (ejemplo: <span class="font-mono text-white">CEL-1024</span>) para ver su estado.</p>
+            <div class="flex flex-col sm:flex-row gap-2 max-w-md mx-auto">
+                <input id="tracking-input" type="text" placeholder="EJEMPLO: CEL-1024" class="flex-1 px-4 py-2.5 rounded-xl bg-cyber-950 border border-cyan-500/30 focus:border-neon-cyan focus:outline-none text-sm text-white uppercase font-mono">
+                <button onclick="checkTrackingOrder()" class="px-5 py-2.5 rounded-xl bg-neon-cyan hover:bg-cyan-300 text-cyber-950 font-extrabold text-xs uppercase transition-all">Consultar</button>
+            </div>
+            <div id="tracking-result" class="hidden mt-4 text-xs font-semibold p-3 rounded-xl bg-cyber-950 border border-cyan-500/25 max-w-md mx-auto"></div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-cyan-500/15 bg-cyber-900/90 py-8 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div>
+                <span id="brand-name-footer" class="font-display font-bold text-lg text-white tracking-wider">Celestyal V</span>
+                <p class="text-xs text-slate-400 mt-1">© 2026 Celestyal V. Todos los derechos reservados.</p>
+            </div>
+            <div class="flex items-center gap-4 text-xs text-slate-300">
+                <a href="#productos" class="hover:text-neon-cyan">Productos</a>
+                <a href="#tracking" class="hover:text-neon-cyan">Mi Pedido</a>
+                <a href="https://discord.gg/QqyNddd6z" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 hover:text-indigo-300"><i class="fa-brands fa-discord text-indigo-400"></i> Discord</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Carrito Lateral -->
+    <div id="cart-overlay" onclick="toggleCart(false)" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm"></div>
+    <aside id="cart-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-cyber-900 border-l border-cyan-500/25 translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
+        <div class="p-5 border-b border-cyan-500/15 flex items-center justify-between bg-cyber-950">
+            <h3 class="font-display font-bold text-lg text-white uppercase"><i class="fa-solid fa-cart-shopping text-neon-cyan mr-2"></i>Mi Carrito</h3>
+            <button onclick="toggleCart(false)" class="w-8 h-8 rounded-lg bg-cyber-850 hover:bg-red-500/20 text-slate-300 hover:text-red-400"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div id="cart-items-container" class="flex-grow overflow-y-auto p-5 space-y-3"></div>
+        <div class="p-5 border-t border-cyan-500/15 bg-cyber-950 space-y-3">
+            <div id="coupon-applied-row" class="hidden items-center justify-between text-xs text-emerald-400">
+                <span>Cupón <strong id="coupon-code-label">CELESTYAL20</strong> (-20%)</span>
+                <button onclick="removeCoupon()" class="text-red-400 hover:underline">Quitar</button>
+            </div>
+            <div class="flex items-center justify-between text-base font-bold text-white">
+                <span>Total</span>
+                <span id="cart-total" class="font-display text-2xl text-neon-cyan">S/ 0.00</span>
+            </div>
+            <button id="checkout-btn" onclick="openPaymentModal()" disabled class="w-full py-3.5 rounded-xl bg-gradient-to-r from-neon-cyan to-blue-500 disabled:opacity-40 text-cyber-950 font-extrabold text-sm shadow-neon">Continuar al Pago</button>
+        </div>
+    </aside>
+
+    <!-- Modal de Pago -->
+    <div id="payment-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div class="bg-cyber-900 border border-cyan-500/30 rounded-2xl max-w-md w-full overflow-hidden shadow-2xl">
+            <div class="p-5 border-b border-cyan-500/15 flex items-center justify-between bg-cyber-950">
+                <div>
+                    <h3 class="font-display font-bold text-lg text-white uppercase">Finalizar Pedido</h3>
+                    <p class="text-xs text-slate-400">Total: <span id="modal-total-amount" class="text-neon-cyan font-bold">S/ 0.00</span></p>
+                </div>
+                <button onclick="closePaymentModal()" class="w-8 h-8 rounded-lg bg-cyber-850 text-slate-300"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="p-5 space-y-4">
+                <div class="grid grid-cols-3 gap-2">
+                    <button type="button" onclick="selectPaymentMethod('Yape')" id="tab-yape" class="py-2 rounded-xl border text-[11px] font-bold bg-yape-purple/30 border-yape-cyan text-yape-cyan">Yape</button>
+                    <button type="button" onclick="selectPaymentMethod('Binance Pay')" id="tab-binance" class="py-2 rounded-xl border text-[11px] font-bold bg-cyber-950 border-cyan-500/20 text-slate-400">Binance</button>
+                    <button type="button" onclick="selectPaymentMethod('PayPal')" id="tab-paypal" class="py-2 rounded-xl border text-[11px] font-bold bg-cyber-950 border-cyan-500/20 text-slate-400">PayPal</button>
+                    <button type="button" onclick="selectPaymentMethod('Mercado Pago')" id="tab-mp" class="py-2 rounded-xl border text-[11px] font-bold bg-cyber-950 border-cyan-500/20 text-slate-400">Mercado Pago</button>
+                    <button type="button" onclick="selectPaymentMethod('USDT')" id="tab-usdt" class="py-2 rounded-xl border text-[11px] font-bold bg-cyber-950 border-cyan-500/20 text-slate-400">USDT</button>
+                    <button type="button" onclick="selectPaymentMethod('OXXO')" id="tab-oxxo" class="py-2 rounded-xl border text-[11px] font-bold bg-cyber-950 border-cyan-500/20 text-slate-400">OXXO</button>
+                    <button type="button" onclick="selectPaymentMethod('Zelle')" id="tab-zelle" class="py-2 rounded-xl border text-[11px] font-bold bg-cyber-950 border-cyan-500/20 text-slate-400">Zelle</button>
+                    <button type="button" onclick="selectPaymentMethod('Nequi')" id="tab-nequi" class="py-2 rounded-xl border text-[11px] font-bold bg-cyber-950 border-cyan-500/20 text-slate-400">Nequi</button>
+                    <button type="button" onclick="selectPaymentMethod('Discord')" id="tab-discord" class="py-2 rounded-xl border text-[11px] font-bold bg-cyber-950 border-cyan-500/20 text-slate-400">Discord</button>
+                </div>
+                <div id="panel-yape" class="bg-yape-dark/40 border border-yape-cyan/40 rounded-xl p-3.5 flex items-center justify-between text-xs">
+                    <div><span class="text-yape-cyan font-bold block">Yape Perú</span><span id="yape-number-display" class="font-mono text-base font-bold text-white">987 654 321</span><span id="yape-holder-display" class="block text-slate-300">Celestyal V</span></div>
+                    <button type="button" onclick="copyTextValue(storeSettings.yapeNumber, 'Número Yape copiado')" class="px-3 py-1.5 rounded-lg bg-yape-purple text-white font-bold">Copiar</button>
+                </div>
+                <div id="panel-binance" class="hidden bg-cyber-950 border border-amber-500/30 rounded-xl p-3.5 flex items-center justify-between text-xs">
+                    <div><span class="text-amber-300 font-bold block">Binance Pay ID</span><span id="binance-id-display" class="font-mono text-base font-bold text-white">123456789</span></div>
+                    <button type="button" onclick="copyTextValue(storeSettings.binanceId, 'Binance ID copiado')" class="px-3 py-1.5 rounded-lg bg-amber-500/20 text-amber-300 font-bold">Copiar</button>
+                </div>
+                <div id="panel-paypal" class="hidden bg-cyber-950 border border-blue-500/30 rounded-xl p-3.5 flex items-center justify-between text-xs">
+                    <div><span class="text-blue-300 font-bold block">PayPal</span><span id="paypal-email-display" class="font-mono text-sm font-bold text-white">pagos@celestyalv.com</span></div>
+                    <button type="button" onclick="copyTextValue(storeSettings.paypalEmail, 'PayPal copiado')" class="px-3 py-1.5 rounded-lg bg-blue-500/20 text-blue-300 font-bold">Copiar</button>
+                </div>
+                <div id="panel-other" class="hidden bg-cyber-950 border border-cyan-500/30 rounded-xl p-3.5 text-xs">
+                    <span id="other-pay-title" class="text-neon-cyan font-bold block">Método seleccionado</span>
+                    <span id="other-pay-desc" class="text-slate-300 block mt-1">Solicita los datos exactos de transferencia en tu ticket de Discord.</span>
+                </div>
+                <input id="customer-name-input" type="text" placeholder="Tu usuario de Discord *" class="w-full px-3.5 py-2.5 rounded-xl bg-cyber-950 border border-cyan-500/25 text-sm text-white">
+                <button type="button" onclick="sendOrderToDiscord()" class="w-full py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-sm flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-discord text-lg"></i><span>Enviar Comprobante por Discord</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const DEFAULT_PRODUCTS = [
+            { id: 'panel-supreme', name: 'Panel Supreme Pro', category: 'V PC', badge: 'Más Vendido', icon: 'fa-solid fa-crosshairs', prices: { '1d': 12, '7d': 35, '30d': 75 }, desc: 'Aimbot inteligente, ESP completo y precisión máxima para PC.' },
+            { id: 'panel-externo', name: 'Panel Externo VIP', category: 'V PC', badge: 'Seguro', icon: 'fa-solid fa-terminal', prices: { '1d': 10, '7d': 28, '30d': 60 }, desc: 'Panel ligero con ajustes de sensibilidad y cero lag.' },
+            { id: 'bypass-emu', name: 'Bypass Emulator VIP', category: 'V PC', badge: 'Anti-Ban', icon: 'fa-solid fa-shield-halved', prices: { '1d': 10, '7d': 30, '30d': 65 }, desc: 'Emparejamiento móvil estable en BlueStacks y MSI.' },
+            { id: 'bypass-uid', name: 'Bypass UID Premium', category: 'V PC', badge: 'Actualizado', icon: 'fa-solid fa-user-shield', prices: { '1d': 8, '7d': 25, '30d': 55 }, desc: 'Protección directa por UID y soporte prioritario.' },
+            { id: 'android-holo', name: 'Holograma VIP', category: 'V Android', badge: 'Nuevo', icon: 'fa-solid fa-eye', prices: { '1d': 8, '7d': 22, '30d': 50 }, desc: 'Visualización holográfica clara y bajo consumo para Android.' },
+            { id: 'android-aim', name: 'Aimbot VIP', category: 'V Android', badge: 'VIP', icon: 'fa-solid fa-crosshairs', prices: { '1d': 12, '7d': 32, '30d': 70 }, desc: 'Mira asistida precisa y estabilidad total en Android.' },
+            { id: 'ios-panel', name: 'Panel iPhone VIP', category: 'V iPhone', badge: 'Sin Jailbreak', icon: 'fa-brands fa-apple', prices: { '1d': 15, '7d': 40, '30d': 85 }, desc: 'Sensibilidad calibrada para iOS sin necesidad de Jailbreak.' },
+            { id: 'ios-bypass', name: 'Bypass iPhone Pro', category: 'V iPhone', badge: 'Anti-Ban', icon: 'fa-solid fa-shield-halved', prices: { '1d': 12, '7d': 35, '30d': 70 }, desc: 'Protección cifrada para iPhone y iPad.' },
+            { id: 'opt-lite', name: 'Optimización FPS Lite', category: 'Optimización PC', badge: 'Básico', icon: 'fa-solid fa-broom', single: true, prices: { 'unico': 15 }, desc: 'Limpieza profunda y plan de energía alto rendimiento.' },
+            { id: 'opt-pro', name: 'Optimización Pro Gamer', category: 'Optimización PC', badge: 'Top', icon: 'fa-solid fa-gauge-high', single: true, prices: { 'unico': 30 }, desc: 'Tweaks de registro, emulador y reducción de input lag.' },
+            { id: 'opt-vip', name: 'Optimización Extrema VIP', category: 'Optimización PC', badge: 'VIP', icon: 'fa-solid fa-crown', single: true, prices: { 'unico': 50 }, desc: 'Calibración completa y soporte prioritario por Discord.' }
+        ];
+        const PLAN_LABELS = { '1d': '1 Día', '7d': '7 Días', '30d': '30 Días', 'unico': 'Pago único' };
+        const DEFAULT_SETTINGS = { brandName: 'Celestyal V', yapeNumber: '987 654 321', yapeHolder: 'Celestyal V', binanceId: '123456789', paypalEmail: 'pagos@celestyalv.com', activeClients: 500, adminPin: 'Celestyal2026' };
+        const USD_RATE = 3.75;
+
+        let products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+        let storeSettings = { ...DEFAULT_SETTINGS };
+        let selectedPlans = {};
+        let cart = [];
+        let activeFilter = 'V PC';
+        let currentCurrency = 'PEN';
+        let appliedCoupon = null;
+        let selectedPaymentMethod = 'Yape';
+
+        function formatMoney(pen) {
+            return currentCurrency === 'USD' ? `$ ${(Number(pen) / USD_RATE).toFixed(2)}` : `S/ ${Number(pen).toFixed(2)}`;
+        }
+        function setCurrency(c) {
+            currentCurrency = c;
+            document.getElementById('btn-curr-pen').className = c === 'PEN' ? 'px-2.5 py-1 rounded-lg text-xs font-extrabold bg-neon-cyan text-cyber-950' : 'px-2.5 py-1 rounded-lg text-xs font-bold text-slate-400 hover:text-white';
+            document.getElementById('btn-curr-usd').className = c === 'USD' ? 'px-2.5 py-1 rounded-lg text-xs font-extrabold bg-neon-cyan text-cyber-950' : 'px-2.5 py-1 rounded-lg text-xs font-bold text-slate-400 hover:text-white';
+            renderProducts(); renderCart();
+        }
+        function loadStorage() {
+            try {
+                const s = JSON.parse(localStorage.getItem('noemi_panel_settings_v2') || 'null');
+                if (s) storeSettings = { ...DEFAULT_SETTINGS, ...s };
+                if (!Number(storeSettings.activeClients) || Number(storeSettings.activeClients) < 500) {
+                    storeSettings.activeClients = 500;
+                    localStorage.setItem('noemi_panel_settings_v2', JSON.stringify(storeSettings));
+                }
+                const p = JSON.parse(localStorage.getItem('celestyal_v3_products') || 'null');
+                if (Array.isArray(p) && p.length) products = p;
+            } catch (e) {}
+            products.forEach(item => {
+                if (!selectedPlans[item.id]) selectedPlans[item.id] = item.single ? 'unico' : '7d';
+            });
+        }
+        function updateUI() {
+            const brand = storeSettings.brandName || 'Celestyal V';
+            const brandHeader = document.getElementById('brand-name-header');
+            const brandFooter = document.getElementById('brand-name-footer');
+            if (brandHeader) {
+                brandHeader.innerHTML = brand.split('').map((ch, idx) =>
+                    ch === ' '
+                        ? '<span class="inline-block w-1.5"></span>'
+                        : `<span class="celestyal-bounce-letter" style="animation-delay:${(idx * 0.08).toFixed(2)}s">${ch}</span>`
+                ).join('');
+            }
+            if (brandFooter) brandFooter.textContent = brand;
+            document.title = `${brand} | Paneles & Bypass VIP`;
+
+            const clientsEl = document.getElementById('active-clients-count');
+            if (clientsEl) clientsEl.textContent = String(Number(storeSettings.activeClients) || 0);
+
+            const totalProdEl = document.getElementById('total-products-stat');
+            if (totalProdEl) totalProdEl.textContent = String(products.length);
+
+            const yapeNum = document.getElementById('yape-number-display');
+            const yapeHolder = document.getElementById('yape-holder-display');
+            const binanceId = document.getElementById('binance-id-display');
+            const paypalEmail = document.getElementById('paypal-email-display');
+            if (yapeNum) yapeNum.textContent = storeSettings.yapeNumber || '987 654 321';
+            if (yapeHolder) yapeHolder.textContent = storeSettings.yapeHolder || 'Celestyal V';
+            if (binanceId) binanceId.textContent = storeSettings.binanceId || '123456789';
+            if (paypalEmail) paypalEmail.textContent = storeSettings.paypalEmail || 'pagos@celestyalv.com';
+        }
+        function renderFilterPills() {
+            const container = document.getElementById('filter-pills');
+            if (!container) return;
+            const categories = ['V PC', 'V Android', 'V iPhone', 'Optimización PC'];
+            container.innerHTML = categories.map(cat => {
+                const count = products.filter(p => p.category === cat).length;
+                const active = activeFilter === cat;
+                return `<button type="button" onclick="setFilterCategory('${cat}')" class="px-3.5 py-1.5 rounded-full text-xs font-bold border transition-all ${active ? 'bg-neon-cyan text-cyber-950 border-neon-cyan shadow-neon' : 'bg-cyber-900 text-slate-300 border-cyan-500/20 hover:border-neon-cyan/50'}">${cat} <span class="opacity-70 ml-1">${count}</span></button>`;
+            }).join('');
+        }
+        function setFilterCategory(cat) {
+            activeFilter = cat;
+            renderFilterPills();
+            renderProducts();
+            const section = document.getElementById('productos');
+            if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        function selectPlan(id, plan) {
+            selectedPlans[id] = plan;
+            renderProducts();
+        }
+        function renderProductCard(p) {
+            const activePlan = selectedPlans[p.id] || (p.single ? 'unico' : '7d');
+            const price = Number(p.prices[activePlan] || 0);
+            const planKeys = Object.keys(p.prices);
+            return `
+                <div class="card-glass border border-cyan-500/20 hover:border-neon-cyan/60 rounded-2xl p-5 flex flex-col justify-between transition-all hover:-translate-y-1">
+                    <div>
+                        <div class="flex items-start justify-between gap-2 mb-3">
+                            <div class="w-11 h-11 rounded-xl bg-cyber-950 border border-cyan-500/30 text-neon-cyan flex items-center justify-center text-lg"><i class="${p.icon}"></i></div>
+                            <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase bg-cyan-500/15 text-neon-cyan border border-cyan-500/30">${p.badge}</span>
+                        </div>
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">${p.category}</span>
+                        <h3 class="font-display text-xl font-bold text-white">${p.name}</h3>
+                        <p class="text-xs text-slate-400 mt-1.5 mb-4 leading-relaxed">${p.desc}</p>
+                        <div class="grid ${planKeys.length === 1 ? 'grid-cols-1' : 'grid-cols-3'} gap-2 mb-4">
+                            ${planKeys.map(k => `<button onclick="selectPlan('${p.id}','${k}')" class="p-2 rounded-xl border text-center text-[11px] transition-all ${activePlan === k ? 'bg-cyan-500/20 border-neon-cyan text-white' : 'bg-cyber-950 border-cyan-500/15 text-slate-400'}"><span class="block font-bold">${PLAN_LABELS[k]}</span><span class="block text-neon-cyan font-extrabold">${formatMoney(p.prices[k])}</span></button>`).join('')}
+                        </div>
+                    </div>
+                    <div class="pt-4 border-t border-cyan-500/15 flex items-center justify-between gap-2">
+                        <span class="font-display text-2xl font-bold text-neon-cyan">${formatMoney(price)}</span>
+                        <div class="flex gap-2">
+                            <button onclick="addToCart('${p.id}')" class="px-3 py-2 rounded-xl bg-cyber-850 border border-cyan-500/30 text-neon-cyan text-xs font-bold"><i class="fa-solid fa-cart-plus"></i></button>
+                            <button onclick="buyNow('${p.id}')" class="px-4 py-2 rounded-xl bg-gradient-to-r from-neon-cyan to-blue-500 text-cyber-950 text-xs font-extrabold">Comprar</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+        function renderProducts() {
+            const q = (document.getElementById('product-search')?.value || '').trim().toLowerCase();
+            const list = products.filter(p => {
+                const matchCat = activeFilter === 'Todos' || p.category === activeFilter;
+                const matchQ = !q || p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+                return matchCat && matchQ;
+            });
+            const grid = document.getElementById('products-grid');
+            if (!list.length) {
+                grid.innerHTML = '<div class="text-center py-12 text-slate-400 text-sm">No se encontraron productos.</div>';
+                return;
+            }
+            if (activeFilter !== 'Todos') {
+                grid.innerHTML = `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">${list.map(renderProductCard).join('')}</div>`;
+                return;
+            }
+            const groups = [
+                { key: 'V PC', icon: 'fa-solid fa-desktop', color: 'text-neon-cyan', border: 'border-cyan-500/30' },
+                { key: 'V Android', icon: 'fa-brands fa-android', color: 'text-emerald-400', border: 'border-emerald-500/30' },
+                { key: 'V iPhone', icon: 'fa-brands fa-apple', color: 'text-white', border: 'border-slate-400/30' },
+                { key: 'Optimización PC', icon: 'fa-solid fa-gauge-high', color: 'text-neon-purple', border: 'border-purple-500/30' }
+            ];
+            grid.innerHTML = groups.map(g => {
+                const items = list.filter(p => p.category === g.key);
+                if (!items.length) return '';
+                return `
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between pb-2.5 border-b ${g.border}">
+                            <h3 class="font-display text-2xl sm:text-3xl font-bold text-white uppercase flex items-center gap-2.5">
+                                <i class="${g.icon} ${g.color}"></i>
+                                <span>${g.key}</span>
+                            </h3>
+                            <span class="px-2.5 py-1 rounded-full bg-cyber-900 border border-cyan-500/20 text-[11px] font-bold text-slate-300">${items.length} productos</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                            ${items.map(renderProductCard).join('')}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+        function addToCart(id) {
+            const p = products.find(x => x.id === id); if (!p) return;
+            const plan = selectedPlans[id] || (p.single ? 'unico' : '7d');
+            const key = `${id}_${plan}`;
+            const found = cart.find(x => x.key === key);
+            if (found) found.qty += 1;
+            else cart.push({ key, name: p.name, planLabel: PLAN_LABELS[plan], price: Number(p.prices[plan]), qty: 1 });
+            renderCart(); showToast(`Agregado: ${p.name}`);
+        }
+        function buyNow(id) {
+            const p = products.find(x => x.id === id); if (!p) return;
+            const plan = selectedPlans[id] || (p.single ? 'unico' : '7d');
+            cart = [{ key: `${id}_${plan}`, name: p.name, planLabel: PLAN_LABELS[plan], price: Number(p.prices[plan]), qty: 1 }];
+            renderCart(); openPaymentModal();
+        }
+        function getCartTotal() {
+            const sub = cart.reduce((s, i) => s + i.price * i.qty, 0);
+            return appliedCoupon === 'CELESTYAL20' ? sub * 0.8 : sub;
+        }
+        function applyPromoCoupon(code) { appliedCoupon = code; renderCart(); showToast(`Cupón ${code} (-20%) aplicado`); }
+        function removeCoupon() { appliedCoupon = null; renderCart(); }
+        function renderCart() {
+            const total = getCartTotal();
+            document.getElementById('cart-badge').textContent = String(cart.reduce((s, i) => s + i.qty, 0));
+            document.getElementById('cart-total').textContent = formatMoney(total);
+            document.getElementById('modal-total-amount').textContent = formatMoney(total);
+            document.getElementById('checkout-btn').disabled = cart.length === 0;
+            const cRow = document.getElementById('coupon-applied-row');
+            cRow.classList.toggle('hidden', !appliedCoupon);
+            cRow.classList.toggle('flex', Boolean(appliedCoupon));
+            document.getElementById('cart-items-container').innerHTML = cart.length
+                ? cart.map(i => `<div class="bg-cyber-950 border border-cyan-500/20 rounded-xl p-3 flex justify-between items-center"><div><p class="text-sm font-bold text-white">${i.name}</p><span class="text-xs text-cyan-300">${i.planLabel} x${i.qty}</span></div><button onclick="cart=cart.filter(x=>x.key!=='${i.key}');renderCart();" class="text-red-400 text-xs"><i class="fa-solid fa-trash"></i></button></div>`).join('')
+                : '<p class="text-center text-xs text-slate-400 py-10">Tu carrito está vacío.</p>';
+        }
+        function toggleCart(open) {
+            document.getElementById('cart-overlay').classList.toggle('hidden', !open);
+            document.getElementById('cart-drawer').classList.toggle('translate-x-full', !open);
+        }
+        function openPaymentModal() {
+            if (!cart.length) return;
+            document.getElementById('payment-modal').classList.remove('hidden');
+            document.getElementById('payment-modal').classList.add('flex');
+        }
+        function closePaymentModal() {
+            document.getElementById('payment-modal').classList.add('hidden');
+            document.getElementById('payment-modal').classList.remove('flex');
+        }
+        function selectPaymentMethod(m) {
+            selectedPaymentMethod = m;
+            const map = {
+                'Yape': 'tab-yape', 'Binance Pay': 'tab-binance', 'PayPal': 'tab-paypal',
+                'Mercado Pago': 'tab-mp', 'USDT': 'tab-usdt', 'OXXO': 'tab-oxxo',
+                'Zelle': 'tab-zelle', 'Nequi': 'tab-nequi', 'Discord': 'tab-discord'
+            };
+            Object.entries(map).forEach(([name, id]) => {
+                const btn = document.getElementById(id);
+                if (!btn) return;
+                if (name === m) {
+                    btn.className = 'py-2 rounded-xl border text-[11px] font-bold bg-neon-cyan/20 border-neon-cyan text-neon-cyan';
+                } else {
+                    btn.className = 'py-2 rounded-xl border text-[11px] font-bold bg-cyber-950 border-cyan-500/20 text-slate-400';
+                }
+            });
+            document.getElementById('panel-yape').classList.toggle('hidden', m !== 'Yape');
+            document.getElementById('panel-binance').classList.toggle('hidden', m !== 'Binance Pay');
+            document.getElementById('panel-paypal').classList.toggle('hidden', m !== 'PayPal');
+            const isOther = !['Yape', 'Binance Pay', 'PayPal'].includes(m);
+            const otherPanel = document.getElementById('panel-other');
+            if (otherPanel) {
+                otherPanel.classList.toggle('hidden', !isOther);
+                if (isOther) {
+                    document.getElementById('other-pay-title').textContent = m;
+                    document.getElementById('other-pay-desc').textContent = `Solicita los datos exactos de ${m} al abrir tu ticket en Discord.`;
+                }
+            }
+        }
+        function copyTextValue(text, msg) {
+            const tmp = document.createElement('input'); tmp.value = String(text || ''); document.body.appendChild(tmp); tmp.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(tmp);
+            showToast(msg);
+        }
+        function sendOrderToDiscord() {
+            const user = document.getElementById('customer-name-input').value.trim();
+            if (!user) { showToast('Ingresa tu usuario de Discord', 'red'); return; }
+            const orderId = 'CEL-' + Math.floor(1000 + Math.random() * 9000);
+            const itemsText = cart.map(i => `• ${i.qty}x ${i.name} (${i.planLabel})`).join('\n');
+            const summary = `PEDIDO ${orderId} - Celestyal V\nDiscord: ${user}\nMétodo: ${selectedPaymentMethod}\n${itemsText}\nTotal: ${formatMoney(getCartTotal())}`;
+            copyTextValue(summary, `Orden ${orderId} copiada. Pégalo en Discord`);
+            const purchaseLabel = cart.map(i => `${i.name} (${i.planLabel})`).join(', ');
+            recordAndShowPurchase(user, purchaseLabel);
+            closePaymentModal();
+            window.open('https://discord.gg/QqyNddd6z', '_blank', 'noopener,noreferrer');
+        }
+        function recordAndShowPurchase(user, summary) {
+            try {
+                const key = 'celestyal_recent_purchases_v1';
+                const list = JSON.parse(localStorage.getItem(key) || '[]');
+                list.unshift({ user, summary, time: Date.now() });
+                localStorage.setItem(key, JSON.stringify(list.slice(0, 10)));
+            } catch (e) {}
+            addFeedPurchase(user, summary);
+        }
+        function addFeedPurchase(user, summary) {
+            const box = document.getElementById('purchase-feed-container');
+            if (!box) return;
+            const card = document.createElement('div');
+            card.className = 'card-glass border border-neon-cyan/50 rounded-xl p-3 text-xs shadow-2xl flex items-center gap-2.5 bg-cyber-900/95';
+            card.innerHTML = `<i class="fa-brands fa-discord text-indigo-400 text-lg shrink-0"></i><div class="min-w-0"><strong class="text-white block truncate">${user} compró</strong><span class="text-cyan-200 truncate block">${summary}</span></div>`;
+            box.prepend(card);
+            setTimeout(() => card.remove(), 6500);
+        }
+        function showSavedPurchaseHint() {
+            try {
+                const list = JSON.parse(localStorage.getItem('celestyal_recent_purchases_v1') || '[]');
+                if (list.length > 0) {
+                    const last = list[0];
+                    addFeedPurchase(last.user, last.summary);
+                }
+            } catch (e) {}
+        }
+        function registerDiscordVerification() {
+            if (!localStorage.getItem('celestyal_discord_verified_v2')) {
+                localStorage.setItem('celestyal_discord_verified_v2', 'true');
+                storeSettings.activeClients = (Number(storeSettings.activeClients) || 0) + 1;
+                localStorage.setItem('noemi_panel_settings_v2', JSON.stringify(storeSettings));
+                updateUI();
+            }
+            showToast('¡Verificado en Discord!');
+        }
+        function checkTrackingOrder() {
+            const code = document.getElementById('tracking-input').value.trim().toUpperCase();
+            const res = document.getElementById('tracking-result');
+            res.classList.remove('hidden');
+            if (!code) { res.textContent = 'Ingresa un código de orden válido.'; res.className = 'mt-4 text-xs font-semibold p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-red-300 max-w-md mx-auto'; return; }
+            res.innerHTML = `Orden <span class="text-neon-cyan font-mono">${code}</span>: Envía tu comprobante en Discord para activación inmediata.`;
+            res.className = 'mt-4 text-xs font-semibold p-3 rounded-xl bg-cyber-950 border border-neon-cyan/30 text-slate-200 max-w-md mx-auto';
+        }
+        function showToast(msg, type = 'cyan') {
+            const c = document.getElementById('toast-container');
+            const d = document.createElement('div');
+            d.className = `px-4 py-3 rounded-xl border text-xs font-bold shadow-xl ${type === 'red' ? 'bg-cyber-900 border-red-500 text-red-200' : 'bg-cyber-900 border-neon-cyan text-white'}`;
+            d.textContent = msg; c.appendChild(d);
+            setTimeout(() => d.remove(), 2600);
+        }
+        function startCountdown() {
+            let secs = 5 * 3600 + 12 * 60 + 40;
+            setInterval(() => {
+                if (secs > 0) secs--;
+                document.getElementById('cd-h').textContent = String(Math.floor(secs / 3600)).padStart(2, '0');
+                document.getElementById('cd-m').textContent = String(Math.floor((secs % 3600) / 60)).padStart(2, '0');
+                document.getElementById('cd-s').textContent = String(secs % 60).padStart(2, '0');
+            }, 1000);
+        }
+        function initSparks() {
+            const container = document.getElementById('sparks-container');
+            if (!container) return;
+            container.innerHTML = '';
+            for (let i = 0; i < 24; i++) {
+                const spark = document.createElement('div');
+                spark.className = 'falling-spark';
+                spark.style.left = `${Math.random() * 100}%`;
+                spark.style.animationDuration = `${2.2 + Math.random() * 3.8}s`;
+                spark.style.animationDelay = `${Math.random() * 4}s`;
+                spark.innerHTML = i % 2 === 0
+                    ? '<i class="fa-solid fa-bolt text-neon-cyan/75 text-xs"></i>'
+                    : '<span class="block w-1.5 h-1.5 rounded-full bg-neon-cyan/80 shadow-neon"></span>';
+                container.appendChild(spark);
+            }
+        }
+        window.addEventListener('DOMContentLoaded', () => {
+            loadStorage(); updateUI(); renderFilterPills(); renderProducts(); renderCart(); startCountdown(); initSparks();
+            setTimeout(showSavedPurchaseHint, 800);
+        });
+    </script>
+</body>
+</html>
